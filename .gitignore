@@ -1,0 +1,31 @@
+# Secretos
+.env
+.env.*
+*.env
+!.env.example
+.session.json
+*.pem
+*.key
+
+# Datos personales exportados (salud, ubicación, adjuntos)
+/data/
+*.fit
+*.fit.gz
+*.pwx
+*.pwx.gz
+*.tcx
+*.gpx
+*.pdf
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/

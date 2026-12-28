@@ -1,0 +1,16 @@
+services:
+  tp2oa:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Simulación por defecto: añade --apply cuando hayas revisado el resultado.
+    command: ["sync"]

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trainingpeaks-openathlete"
+version = "0.1.0"
+description = "Exporta tu cuenta de TrainingPeaks y súbela a OpenAthlete, con adjuntos"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["pillow>=11", "pypdfium2>=4.30", "requests>=2.32.4"]
+
+[project.scripts]
+tp2oa = "tp2oa.cli:main"
+
+[tool.setuptools]
+packages = ["tp2oa"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
