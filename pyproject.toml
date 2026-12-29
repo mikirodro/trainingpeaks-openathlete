@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trainingpeaks-openathlete"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Exporta tu cuenta de TrainingPeaks y súbela a OpenAthlete, con adjuntos"
 readme = "README.md"
 license = "MIT"
@@ -16,6 +16,9 @@ tp2oa = "tp2oa.cli:main"
 
 [tool.setuptools]
 packages = ["tp2oa"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tp2oa.__version__" }
 
 [tool.ruff]
 line-length = 130
